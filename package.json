@@ -1,0 +1,25 @@
+{
+  "name": "api_exam",
+  "version": "1.0.0",
+  "description": "practical exam of API development",
+  "license": "ISC",
+  "author": "jabo arnold landry",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon --exec ts-node src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "postinstall": "prisma skills sync || exit 0"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.0.0",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14",
+    "prisma": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

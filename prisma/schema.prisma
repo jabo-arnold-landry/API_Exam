@@ -1,0 +1,38 @@
+generator client{
+    provider = "prisma-client"
+    output = "../src/generated"
+}
+
+datasource db{
+provider = "postgresql"
+}
+
+model Patient{
+    id String @id @default(uuid())
+    names String 
+    doctors_recommendation String
+    orders String
+    room String
+}
+
+model Rooms{
+    id String @id @default(uuid())
+    room_section String 
+    room_name String
+    patients_in_room String
+}
+
+model AvailableFoods{
+    id String @id @default(uuid())
+    name_of_food String
+    amount Int
+    available_quantity String
+}
+
+model Orders{
+    id String @id @default(uuid())
+    product_id String
+    quantity String
+    patient_who_ordered String
+    delivered Boolean @default(false)
+}
