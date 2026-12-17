@@ -1,18 +1,24 @@
 import express from "express";
 import { foodController } from "./controllers/food.controller";
 import { orderController } from "./controllers/order.controller";
+import { staffAuthController } from "./controllers/staff-auth.controller";
+import { requireStaffAuth } from "./middleware/require-staff-auth";
 
 const app = express();
 
 app.use(express.json());
 
+// Staff accounts can sign up and log in; signup is public by request.
+app.post("/api/v1/staff/signup", staffAuthController.signup);
+app.post("/api/v1/staff/login", staffAuthController.login);
+
 //foods routes
 app.get("/api/v1/foods/all-foods", foodController.showAvailableFood);
 app.get("/api/v1/foods/food/:id", foodController.showOneFood);
 
-//order routes
+// Placing an order is public; staff-only routes require a bearer token.
 app.post("/api/v1/order/place-order", orderController.placeOrder);
-app.get("/api/v1/order/:id", orderController.viewOrder);
-app.get("/api/v1/orders", orderController.viewOrders);
+app.get("/api/v1/order/:id", requireStaffAuth, orderController.viewOrder);
+app.get("/api/v1/orders", requireStaffAuth, orderController.viewOrders);
 
 export default app;
