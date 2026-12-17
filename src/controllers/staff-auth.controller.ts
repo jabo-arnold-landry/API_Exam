@@ -30,7 +30,7 @@ class StaffAuthController {
       return res.status(400).json({
         status: "error",
         message:
-          "Provide a valid email and a password between 12 and 72 UTF-8 bytes",
+          "Provide a valid email and a password with at least 6 characters and at most 72 UTF-8 bytes",
       });
     }
 

@@ -3,10 +3,20 @@ import { foodController } from "./controllers/food.controller";
 import { orderController } from "./controllers/order.controller";
 import { staffAuthController } from "./controllers/staff-auth.controller";
 import { requireStaffAuth } from "./middleware/require-staff-auth";
+import swaggerUi from "swagger-ui-express";
+import openApiDocument from "./docs/openapi";
 
 const app = express();
 
 app.use(express.json());
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(openApiDocument, {
+    swaggerOptions: { persistAuthorization: false },
+  }),
+);
+app.get("/api-docs.json", (_req, res) => res.json(openApiDocument));
 
 // Staff accounts can sign up and log in; signup is public by request.
 app.post("/api/v1/staff/signup", staffAuthController.signup);
