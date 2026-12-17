@@ -4,9 +4,9 @@ services:
     container_name: API_dev_exam
 
     environment:
-      POSTGRES_DB: hospital
-      POSTGRES_USER: arnold
-      POSTGRES_PASSWORD: jabo123
+      POSTGRES_DB: ${db}
+      POSTGRES_USER: ${user}
+      POSTGRES_PASSWORD: ${pwd}
 
     ports:
       - 4000:5432
