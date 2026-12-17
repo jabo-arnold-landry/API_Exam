@@ -5,6 +5,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  
 }
 
 model Patient{
@@ -28,14 +29,15 @@ model Foods{
     id String @id @default(uuid())
     name_of_food String
     amount Int
-    available_quantity String
+    available_quantity Int
+    quantity_unit String
     orders Orders[]
 }
 
 model Orders{
     id String @id @default(uuid())
-    product_id String
     quantity String
+    amount_to_pay Int
     patient_who_ordered Patient @relation(fields: [patient_id], references: [id])
     patient_id String @unique()
     order Foods @relation(fields: [food_id], references: [id])
