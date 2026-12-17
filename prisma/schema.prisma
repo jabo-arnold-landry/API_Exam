@@ -5,42 +5,46 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  
 }
 
-model Patient{
-    id String @id @default(uuid())
-    names String 
-    doctors_recommendation String
-    orders Orders?
-    room Rooms @relation(fields: [room_id], references: [id])
-    room_id String
+model RestaurantStaff {
+  id           String @id @default(uuid())
+  email        String @unique
+  passwordHash String
 }
 
-model Rooms{
-    id String @id @default(uuid())
-    room_section String 
-    room_name String
-    patients_in_room Patient[]
-
+model Patient {
+  id                     String  @id @default(uuid())
+  names                  String
+  doctors_recommendation String
+  orders                 Orders?
+  room                   Rooms   @relation(fields: [room_id], references: [id])
+  room_id                String
 }
 
-model Foods{
-    id String @id @default(uuid())
-    name_of_food String
-    amount Int
-    available_quantity Int
-    quantity_unit String
-    orders Orders[]
+model Rooms {
+  id               String    @id @default(uuid())
+  room_section     String
+  room_name        String
+  patients_in_room Patient[]
 }
 
-model Orders{
-    id String @id @default(uuid())
-    quantity String
-    amount_to_pay Int
-    patient_who_ordered Patient @relation(fields: [patient_id], references: [id])
-    patient_id String @unique()
-    order Foods @relation(fields: [food_id], references: [id])
-    food_id String
-    delivered Boolean @default(false)
+model Foods {
+  id                 String   @id @default(uuid())
+  name_of_food       String
+  amount             Int
+  available_quantity Int
+  quantity_unit      String
+  orders             Orders[]
+}
+
+model Orders {
+  id                  String  @id @default(uuid())
+  quantity            String
+  amount_to_pay       Int
+  patient_who_ordered Patient @relation(fields: [patient_id], references: [id])
+  patient_id          String  @unique()
+  order               Foods   @relation(fields: [food_id], references: [id])
+  food_id             String
+  delivered           Boolean @default(false)
 }
