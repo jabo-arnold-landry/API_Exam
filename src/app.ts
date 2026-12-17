@@ -12,5 +12,7 @@ app.get("/api/v1/foods/food/:id", foodController.showOneFood);
 
 //order routes
 app.post("/api/v1/order/place-order", orderController.placeOrder);
+app.get("/api/v1/order/:id", orderController.viewOrder);
+app.get("/api/v1/orders", orderController.viewOrders);
 
 export default app;
