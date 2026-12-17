@@ -2,4 +2,6 @@ import express from "express";
 
 const app = express();
 
-app.use(expres.json());
+app.use(express.json());
+
+export default app;
