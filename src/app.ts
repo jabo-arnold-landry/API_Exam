@@ -21,6 +21,11 @@ app.get("/api-docs.json", (_req, res) => res.json(openApiDocument));
 // Staff accounts can sign up and log in; signup is public by request.
 app.post("/api/v1/staff/signup", staffAuthController.signup);
 app.post("/api/v1/staff/login", staffAuthController.login);
+app.delete(
+  "/api/v1/staff/me",
+  requireStaffAuth,
+  staffAuthController.deactivate,
+);
 
 //foods routes
 app.get("/api/v1/foods/all-foods", foodController.showAvailableFood);
