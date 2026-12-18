@@ -40,7 +40,7 @@ export class StaffAuthService {
     try {
       const staff = await prismaInstance.restaurantStaff.create({
         data: { email: normalizedEmail, passwordHash },
-        select: { id: true, email: true },
+        select: { id: true, email: true, active: true },
       });
 
       return {
