@@ -4,7 +4,7 @@ const openApiDocument = {
     title: "Hospital Restaurant API",
     version: "1.0.0",
     description:
-      "Food ordering API. Staff signup is public; anyone who signs up can access staff-only order and patient details.",
+      "Food ordering API. Staff signup is public. Staff accounts can deactivate themselves; inactive accounts cannot log in or access staff-only endpoints.",
   },
   servers: [{ url: "/" }],
   tags: [
@@ -68,6 +68,39 @@ const openApiDocument = {
           },
           "400": { description: "Invalid request" },
           "401": { description: "Invalid email or password" },
+        },
+      },
+    },
+    "/api/v1/staff/me": {
+      delete: {
+        tags: ["Staff authentication"],
+        summary: "Deactivate the authenticated staff account",
+        description:
+          "Soft-deactivates the authenticated staff account. The staff record is retained, and the account can no longer log in or use authenticated endpoints.",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": {
+            description: "Staff account deactivated",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    status: { type: "string", example: "success" },
+                    data: {
+                      type: "object",
+                      properties: {
+                        id: { type: "string" },
+                        active: { type: "boolean", example: false },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          "401": { description: "Active staff bearer token required" },
+          "404": { description: "Active staff account not found" },
         },
       },
     },
@@ -283,6 +316,7 @@ const openApiDocument = {
                 properties: {
                   id: { type: "string" },
                   email: { type: "string", format: "email" },
+                  active: { type: "boolean", example: true },
                 },
               },
               token: { type: "string" },
