@@ -212,6 +212,42 @@ const openApiDocument = {
         },
       },
     },
+    "/api/v1/order/approve-order/{id}": {
+      patch: {
+        tags: ["Orders"],
+        summary: "Mark an order as delivered",
+        security: [{ bearerAuth: [] }],
+        parameters: [
+          {
+            name: "id",
+            in: "path",
+            required: true,
+            schema: { type: "string" },
+          },
+        ],
+        responses: {
+          "200": {
+            description: "Order marked as delivered",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    status: { type: "string", example: "success" },
+                    data: {
+                      type: "string",
+                      example: "Successfully updated order with id 123",
+                    },
+                  },
+                },
+              },
+            },
+          },
+          "401": { description: "Staff bearer token required" },
+          "404": { description: "Order not found" },
+        },
+      },
+    },
   },
   components: {
     securitySchemes: {
