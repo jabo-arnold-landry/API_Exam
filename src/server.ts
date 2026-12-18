@@ -1,7 +1,5 @@
 import app from "./app";
-import { loadEnvFile } from "node:process";
 import { prismaInstance } from "./config/prisma";
-loadEnvFile();
 
 async function startServer() {
   try {
