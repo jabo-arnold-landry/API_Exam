@@ -11,6 +11,7 @@ model RestaurantStaff {
   id           String @id @default(uuid())
   email        String @unique
   passwordHash String
+  active       Boolean @default(true)
 }
 
 model Patient {
