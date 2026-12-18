@@ -42,5 +42,22 @@ class OrderController {
       data: orders,
     });
   }
+
+  async approveOrder(req: Request, res: Response) {
+    const orderId = req.params.id;
+    if (typeof orderId !== "string") {
+      throw new NotFound("Order ID is not valid");
+    }
+    await prismaInstance.orders.update({
+      where: { id: orderId },
+      data: { delivered: true },
+    });
+    return res
+      .status(200)
+      .json({
+        status: "success",
+        data: `Successfully updated order with id ${orderId}`,
+      });
+  }
 }
 export const orderController = new OrderController();

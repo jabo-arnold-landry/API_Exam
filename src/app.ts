@@ -29,6 +29,11 @@ app.get("/api/v1/foods/food/:id", foodController.showOneFood);
 // Placing an order is public; staff-only routes require a bearer token.
 app.post("/api/v1/order/place-order", orderController.placeOrder);
 app.get("/api/v1/order/:id", requireStaffAuth, orderController.viewOrder);
+app.patch(
+  "/api/v1/order/approve-order/:id",
+  requireStaffAuth,
+  orderController.approveOrder,
+);
 app.get("/api/v1/orders", requireStaffAuth, orderController.viewOrders);
 
 export default app;
