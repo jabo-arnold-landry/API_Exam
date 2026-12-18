@@ -82,6 +82,29 @@ class StaffAuthController {
       data: result,
     });
   }
+
+  async deactivate(_req: Request, res: Response) {
+    const staffId = res.locals.staffId;
+    if (typeof staffId !== "string") {
+      return res.status(401).json({
+        status: "error",
+        message: "Staff authentication required",
+      });
+    }
+
+    const deactivated = await staffAuthService.deactivate(staffId);
+    if (!deactivated) {
+      return res.status(404).json({
+        status: "error",
+        message: "Active staff account not found",
+      });
+    }
+
+    return res.status(200).json({
+      status: "success",
+      data: { id: staffId, active: false },
+    });
+  }
 }
 
 export const staffAuthController = new StaffAuthController();
