@@ -68,14 +68,27 @@ export class StaffAuthService {
       where: { email: normalizedEmail },
     });
 
-    if (!staff || !(await bcrypt.compare(password, staff.passwordHash))) {
+    if (
+      !staff ||
+      !staff.active ||
+      !(await bcrypt.compare(password, staff.passwordHash))
+    ) {
       return null;
     }
 
     return {
-      staff: { id: staff.id, email: staff.email },
+      staff: { id: staff.id, email: staff.email, active: staff.active },
       token: createToken(staff.id, staff.email),
     };
+  }
+
+  async deactivate(id: string) {
+    const result = await prismaInstance.restaurantStaff.updateMany({
+      where: { id, active: true },
+      data: { active: false },
+    });
+
+    return result.count > 0;
   }
 }
 
