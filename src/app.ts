@@ -17,6 +17,7 @@ app.use(
   }),
 );
 app.get("/api-docs.json", (_req, res) => res.json(openApiDocument));
+app.get("/", (_req, res) => res.redirect("/api-docs/"));
 
 // Staff accounts can sign up and log in; signup is public by request.
 app.post("/api/v1/staff/signup", staffAuthController.signup);
