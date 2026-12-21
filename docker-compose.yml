@@ -11,7 +11,7 @@ services:
     ports:
       - 4000:5432
     volumes:
-      - hospital_data:/var/postgresql
+      - hospital_data:/var/lib/postgresql
 
 volumes:
   hospital_data:
