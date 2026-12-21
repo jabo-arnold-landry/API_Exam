@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client/extension";
 import { prismaInstance } from "../config/prisma";
 import NotFound from "../error/not-found.error";
 import { foodServices } from "./food.services";
+import foodRepository from "../repository/food/food.repository";
 
 
 class Order {
@@ -11,7 +12,7 @@ class Order {
   }
   async processOrder(order: Record<string, any>) {
     const { foodName, quantity, patient } = order;
-    const food = await foodServices.SelectFood(foodName);
+    const food = await foodRepository.getFoodByName(foodName);
     const finalAmount = food.amount * quantity;
 
     await prismaInstance.orders.create({
