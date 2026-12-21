@@ -5,6 +5,7 @@ import { staffAuthController } from "./controllers/staff-auth.controller";
 import { requireStaffAuth } from "./middleware/require-staff-auth";
 import swaggerUi from "swagger-ui-express";
 import openApiDocument from "./docs/openapi";
+import { errorHandler } from "./middleware/error-handler.middleware";
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use(
     swaggerOptions: { persistAuthorization: false },
   }),
 );
+
 app.get("/api-docs.json", (_req, res) => res.json(openApiDocument));
 app.get("/", (_req, res) => res.redirect("/api-docs/"));
 
@@ -41,5 +43,7 @@ app.patch(
   orderController.approveOrder,
 );
 app.get("/api/v1/orders", requireStaffAuth, orderController.viewOrders);
+
+app.use(errorHandler);
 
 export default app;
