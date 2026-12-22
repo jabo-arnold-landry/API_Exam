@@ -1,12 +1,13 @@
 import { Request, Response } from "express";
-import NotFound from "../error/not-found.error";
 import { orderServices } from "../services/order.services";
-import { prismaInstance } from "../config/prisma";
+import BadRequestError from "../error/bad-request-error";
+import ordersRepository from "../repository/orders/orders.repository";
 
 class OrderController {
-  placeOrder(req: Request, res: Response) {
+  async placeOrder(req: Request, res: Response) {
     const order = req.body;
-    orderServices.processOrder(order);
+    await orderServices.processOrder(order);
+
     return res.status(201).json({
       status: "success",
       data: "You're order was placed, please wait while it is being processed!",
@@ -27,15 +28,8 @@ class OrderController {
     });
   }
 
-  async viewOrders(req: Request, res: Response) {
-    const orders = await prismaInstance.orders.findMany({
-      select: {
-        patient_id: false,
-        amount_to_pay: true,
-        delivered: true,
-        food_id: true,
-      },
-    });
+  async viewOrders(_: Request, res: Response) {
+    const orders = await ordersRepository.displayOrders();
 
     return res.status(201).json({
       status: "success",
@@ -46,18 +40,13 @@ class OrderController {
   async approveOrder(req: Request, res: Response) {
     const orderId = req.params.id;
     if (typeof orderId !== "string") {
-      throw new NotFound("Order ID is not valid");
+      throw new BadRequestError("Order ID is not valid");
     }
-    await prismaInstance.orders.update({
-      where: { id: orderId },
-      data: { delivered: true },
+    await ordersRepository.approveOrder(orderId);
+    return res.status(200).json({
+      status: "success",
+      data: `Successfully delivered order with id ${orderId}`,
     });
-    return res
-      .status(200)
-      .json({
-        status: "success",
-        data: `Successfully updated order with id ${orderId}`,
-      });
   }
 }
 export const orderController = new OrderController();
