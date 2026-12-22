@@ -8,8 +8,8 @@ datasource db {
 }
 
 model RestaurantStaff {
-  id           String @id @default(uuid())
-  email        String @unique
+  id           String  @id @default(uuid())
+  email        String  @unique
   passwordHash String
   active       Boolean @default(true)
 }
@@ -40,12 +40,13 @@ model Foods {
 }
 
 model Orders {
-  id                  String  @id @default(uuid())
+  id                  String   @id @default(uuid())
   quantity            String
   amount_to_pay       Int
-  patient_who_ordered Patient @relation(fields: [patient_id], references: [id])
-  patient_id          String  @unique()
-  order               Foods   @relation(fields: [food_id], references: [id])
+  patient_who_ordered Patient  @relation(fields: [patient_id], references: [id])
+  patient_id          String   @unique()
+  order               Foods    @relation(fields: [food_id], references: [id])
   food_id             String
-  delivered           Boolean @default(false)
+  delivered           Boolean  @default(false)
+  Created_At          DateTime @default(now())
 }
