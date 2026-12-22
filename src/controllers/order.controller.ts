@@ -17,7 +17,7 @@ class OrderController {
   async viewOrder(req: Request, res: Response) {
     const orderId = req.params.id;
     if (typeof orderId !== "string") {
-      throw new NotFound("Order ID is required");
+      throw new BadRequestError("the inputted id is invalid");
     }
 
     const order = await orderServices.viewOrder(orderId);
