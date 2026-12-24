@@ -29,7 +29,7 @@ class OrderController {
   }
 
   async viewOrders(_: Request, res: Response) {
-    const orders = await ordersRepository.displayOrders();
+    const orders = await orderServices.viewOrders();
 
     return res.status(201).json({
       status: "success",
