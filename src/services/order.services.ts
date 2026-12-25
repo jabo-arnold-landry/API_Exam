@@ -22,6 +22,30 @@ class Order {
   async viewOrder(id: string) {
     return ordersRepository.displayOrder(id);
   }
-  
+  async viewOrders() {
+    return await ordersRepository.displayOrders();
+  }
+
+  async orderFiltering(
+    filterObj: Record<string, any>,
+    dataSet: Record<string, any>[],
+  ) {
+    const fieldsToSelect = Object.keys(filterObj)!;
+    const filteredOrders = [];
+    let count = 0;
+
+    while (count < dataSet.length) {
+      for (let i = 0; i < fieldsToSelect.length; i++) {
+        const field = fieldsToSelect[i];
+        const filteredData =
+          field !== undefined && dataSet[count]?.[field] === filterObj[field];
+        if (filteredData) {
+          filteredOrders.push(dataSet[count]);
+        }
+      }
+      count++;
+    }
+    return [...new Set(filteredOrders)] as const;
+  }
 }
 export const orderServices = new Order();
